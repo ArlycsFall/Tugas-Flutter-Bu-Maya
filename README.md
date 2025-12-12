@@ -1,6 +1,6 @@
 # flare
 
-A new Flutter project.
+Tugas Flutter kelas 11 Semester 1
 
 ## Getting Started
 
