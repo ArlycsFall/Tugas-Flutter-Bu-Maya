@@ -1,0 +1,129 @@
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+  
+  @override
+  Widget build(BuildContext context) {
+    // Use GetMaterialApp if you use Get features (optional for Obx)
+    return GetMaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: const StartPage(),
+    );
+  }
+}
+
+class StartPage extends StatelessWidget {
+  const StartPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Latihan GetX')),
+      body: Column(
+        children: [
+          ElevatedButton(
+            onPressed: () {
+              // Move to the system page
+              Get.to(() => const Contoh1());
+            },
+            child: const Text('Contoh'),
+          ),
+],
+      ),
+    );
+  }
+}
+
+class ControllerEx extends GetxController {
+  // Text controllers for inputs
+  final TextEditingController telur1 = TextEditingController();
+  final TextEditingController telur2 = TextEditingController();
+
+  // Observable results
+  final RxDouble hasilTambah = 0.0.obs;
+  final RxDouble hasilKurang = 0.0.obs;
+
+  // Addition
+  void tambah() {
+    final a = double.tryParse(telur1.text.trim()) ?? 0.0;
+    final b = double.tryParse(telur2.text.trim()) ?? 0.0;
+    hasilTambah.value = a + b;
+  }
+
+  // Subtraction
+  void kurang() {
+    final a = double.tryParse(telur1.text.trim()) ?? 0.0;
+    final b = double.tryParse(telur2.text.trim()) ?? 0.0;
+    hasilKurang.value = a - b;
+  }
+
+  // Clean up controllers when controller is removed
+  @override
+  void onClose() {
+    telur1.dispose();
+    telur2.dispose();
+    super.onClose();
+  }
+}
+
+class Contoh1 extends StatelessWidget {
+  const Contoh1({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final S = Get.put(ControllerEx()); // ✅ Dipanggil di sini
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Contoh Page')),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            TextField(
+              controller: S.telur1,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(labelText: 'Telur 1'),
+            ),
+            TextField(
+              controller: S.telur2,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(labelText: 'Telur 2'),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: S.tambah,
+                    child: const Text('Tambah'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: S.kurang,
+                    child: const Text('Kurang'),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+
+            Obx(() => Text('Hasil Tambah = ${S.hasilTambah.value}')),
+            Obx(() => Text('Hasil Kurang = ${S.hasilKurang.value}')),
+
+            const SizedBox(height: 40),
+
+          ],
+        ),
+      ),
+    );
+  }
+}
