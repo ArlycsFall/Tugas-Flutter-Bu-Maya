@@ -4,6 +4,8 @@ Tugas Flutter kelas 11 Semester 1
 
 ![Membuat halaman aplikasi belanja yang sangat sederhana](Dokumentasi/FShop.png)
 
+![Halaman utama untuk mengarahkan ke halaman beranda Fshop](Dokumentasi/BerandaFshop.png)
+
 ![Halaman utama untuk mengarahkan ke halaman yang berisi tugas-tugas](Dokumentasi/Tugas.png)
 
 ## Getting Started
